@@ -19,14 +19,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1 {
+h1,
+h2,
+h3 {
   margin: 0;
-  font: 800 2.5rem/0.95 var(--font-narrow);
+  line-height: 1.15;
   text-wrap: balance;
 }
 
-p {
+h1 {
+  font: 800 2.5rem/0.95 var(--font-narrow);
+}
+
+p,
+ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 button {
@@ -38,4 +47,13 @@ button {
 :focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
