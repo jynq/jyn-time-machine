@@ -1,19 +1,21 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type Ref } from 'react'
 import { ERAS } from '../eras/eras'
 import { useLanguage } from '../i18n/language'
 import { stageLayout, type Device } from './layout'
 import styles from './Stage.module.scss'
 import { useElementSize } from './useElementSize'
 
-export function Stage({ eraIndex, device }: { eraIndex: number; device: Device }) {
+type StageProps = { eraIndex: number; device: Device; scope: Ref<HTMLDivElement> }
+
+export function Stage({ eraIndex, device, scope }: StageProps) {
   const { texts } = useLanguage()
   const frame = useRef<HTMLDivElement>(null)
-  const screen = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
   const { Page, phoneLayoutWidth } = ERAS[eraIndex]!
   const { width, height, pageWidth, zoom, border } = stageLayout(device, useElementSize(frame), phoneLayoutWidth)
 
   useLayoutEffect(() => {
-    screen.current!.scrollTop = 0
+    scroller.current!.scrollTop = 0
   }, [eraIndex, device])
 
   return (
@@ -22,12 +24,14 @@ export function Stage({ eraIndex, device }: { eraIndex: number; device: Device }
         className={styles.device}
         style={{ width: width + border * 2, height: height + border * 2, padding: border }}
       >
-        <div ref={screen} className={styles.screen} tabIndex={0} role="region" aria-label={texts.screen}>
-          {zoom > 0 && (
-            <div className={styles.page} style={{ width: pageWidth, minHeight: height / zoom, zoom }} data-bakery>
-              <Page />
-            </div>
-          )}
+        <div ref={scope} className={styles.screen}>
+          <div ref={scroller} className={styles.scroller} tabIndex={0} role="region" aria-label={texts.screen}>
+            {zoom > 0 && (
+              <div className={styles.page} style={{ width: pageWidth, minHeight: height / zoom, zoom }} data-bakery>
+                <Page />
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

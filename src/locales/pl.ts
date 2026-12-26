@@ -46,6 +46,21 @@ export const pl = {
     pause: 'Zatrzymaj obrazek',
     play: 'Uruchom obrazek',
   },
+  year2008: {
+    loading: 'Wypiekamy stronę',
+    skip: 'Pomiń intro',
+    replay: 'Powtórz intro',
+    see: 'Zobacz pieczywo',
+  },
+  year2013: {
+    menu: 'Menu',
+    carousel: 'Karuzela',
+    previous: 'Poprzedni slajd',
+    next: 'Następny slajd',
+    pause: 'Zatrzymaj karuzelę',
+    play: 'Uruchom karuzelę',
+    see: 'Zobacz pieczywo',
+  },
   modern: {
     open: 'Otwarte teraz',
     closed: 'Teraz zamknięte',
