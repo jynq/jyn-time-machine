@@ -20,15 +20,21 @@
 
 .screen {
   height: 100%;
-  overflow: hidden auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   border-radius: inherit;
   background: #fff;
-  scrollbar-width: thin;
 
   [data-cased] & {
     border-radius: 34px;
   }
+}
+
+.scroller {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  scrollbar-width: thin;
 
   &:focus-visible {
     outline-offset: -4px;
@@ -40,6 +46,18 @@
 }
 
 .page {
+  position: relative;
   display: grid;
   container: page / inline-size;
+
+  [data-morph] {
+    view-transition-name: attr(data-morph type(<custom-ident>), none);
+  }
+}
+
+:global {
+  ::view-transition-group(*) {
+    animation-duration: 0.65s;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
 }

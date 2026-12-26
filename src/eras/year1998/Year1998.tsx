@@ -32,7 +32,9 @@ export function Year1998() {
           </tr>
           <tr>
             <td className={styles.side}>
-              <span className={styles.logo}>{bakery.name}</span>
+              <span className={styles.logo} data-morph="logo">
+                {bakery.name}
+              </span>
               <hr />
               {links.map(([label, section]) => (
                 <button key={label} type="button" className={styles.link} onClick={scrollToSection(section)}>
@@ -56,11 +58,13 @@ export function Year1998() {
               </p>
             </td>
             <td className={styles.main}>
-              <h2>{bakery.headline}</h2>
+              <h2 data-morph="headline">{bakery.headline}</h2>
               <div className={styles.loaf} data-paused={paused || undefined}>
-                <Pixelated width={104} height={80}>
-                  <Loaf />
-                </Pixelated>
+                <div data-morph="loaf">
+                  <Pixelated width={104} height={80}>
+                    <Loaf />
+                  </Pixelated>
+                </div>
                 <button type="button" className={styles.pause} onClick={() => setPaused(!paused)}>
                   {paused ? year1998.play : year1998.pause}
                 </button>
@@ -78,9 +82,11 @@ export function Year1998() {
                     <tr key={index}>
                       {row.map(({ id, price }) => (
                         <td key={id}>
-                          <Pixelated width={48} height={36}>
-                            <Product id={id} />
-                          </Pixelated>
+                          <div data-morph={`product-${id}`}>
+                            <Pixelated width={48} height={36}>
+                              <Product id={id} />
+                            </Pixelated>
+                          </div>
                           <u>{bakery.products[id]}</u>
                           <strong>{formatPrice(price)}</strong>
                           {id === FRESH_PRODUCT && <em>{year1998.fresh}</em>}
@@ -91,7 +97,7 @@ export function Year1998() {
                 </tbody>
               </table>
               <h3 data-section="hours">~ {bakery.hoursTitle} ~</h3>
-              <table className={styles.hours}>
+              <table className={styles.hours} data-morph="hours">
                 <tbody>
                   {HOURS.map((day) => (
                     <tr key={day.id}>
