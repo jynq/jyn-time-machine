@@ -1,0 +1,18 @@
+@mixin face($family, $weight, $file, $range) {
+  @font-face {
+    font-family: $family;
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('../assets/fonts/#{$file}.woff2') format('woff2');
+    unicode-range: $range;
+  }
+}
+
+$latin: U+0000-00FF, U+2000-206F, U+20AC;
+$latin-ext: U+0100-02BA, U+1E00-1EFF;
+
+@include face('Space Grotesk Variable', 300 700, 'space-grotesk-latin', $latin);
+@include face('Space Grotesk Variable', 300 700, 'space-grotesk-latin-ext', $latin-ext);
+@include face('Sofia Sans Extra Condensed', 800, 'sofia-sans-extra-condensed-latin-800-normal', $latin);
+@include face('Sofia Sans Extra Condensed', 800, 'sofia-sans-extra-condensed-latin-ext-800-normal', $latin-ext);
