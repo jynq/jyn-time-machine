@@ -53,6 +53,17 @@
   [data-morph] {
     view-transition-name: attr(data-morph type(<custom-ident>), none);
   }
+
+  [data-highlight] {
+    outline: calc(4px / var(--zoom)) dashed #3d5afe;
+    outline-offset: calc(4px / var(--zoom));
+    scroll-margin-top: calc(48px / var(--zoom));
+  }
+
+  [data-highlight='inside'] {
+    outline-offset: calc(-4px / var(--zoom));
+    scroll-margin-top: 0;
+  }
 }
 
 :global {

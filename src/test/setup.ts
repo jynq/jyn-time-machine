@@ -9,6 +9,10 @@ class FixedSizeObserver implements ResizeObserver {
 }
 
 vi.stubGlobal('ResizeObserver', FixedSizeObserver)
+HTMLElement.prototype.scrollIntoView = () => {}
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true
+}
 vi.stubGlobal('matchMedia', () => ({ matches: false }))
 Object.defineProperties(HTMLElement.prototype, {
   clientWidth: { value: 1200 },
