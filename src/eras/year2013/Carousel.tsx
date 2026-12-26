@@ -25,6 +25,7 @@ export function Carousel({ slides, action }: { slides: Slide[]; action: ReactNod
     <section
       className={styles.carousel}
       style={{ background: color }}
+      data-spot="carousel"
       aria-roledescription={year2013.carousel}
       aria-label={year2013.carousel}
       onMouseEnter={() => setHeld(true)}

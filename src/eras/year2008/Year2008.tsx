@@ -59,13 +59,13 @@ export function Year2008() {
           </button>
         </div>
       )}
-      <div className={styles.box} inert={intro}>
+      <div className={styles.box} inert={intro} data-spot="frame">
         <header>
           <span className={styles.logo} data-morph="logo">
             <Ear />
             {bakery.name}
           </span>
-          <button ref={replayButton} type="button" className={styles.replay} onClick={startIntro}>
+          <button ref={replayButton} type="button" className={styles.replay} data-spot="intro" onClick={startIntro}>
             {year2008.replay}
           </button>
         </header>
@@ -80,7 +80,7 @@ export function Year2008() {
           <div>
             <h2 data-morph="headline">{bakery.headline}</h2>
             <p>{bakery.about}</p>
-            <button type="button" className={styles.gloss} onClick={scrollToSection('products')}>
+            <button type="button" className={styles.gloss} data-spot="gloss" onClick={scrollToSection('products')}>
               {year2008.see} »
             </button>
           </div>

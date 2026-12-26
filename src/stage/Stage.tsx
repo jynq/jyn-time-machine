@@ -1,13 +1,17 @@
-import { useLayoutEffect, useRef, type Ref } from 'react'
+import { useEffect, useLayoutEffect, useRef, type Ref } from 'react'
 import { ERAS } from '../eras/eras'
 import { useLanguage } from '../i18n/language'
 import { stageLayout, type Device } from './layout'
 import styles from './Stage.module.scss'
 import { useElementSize } from './useElementSize'
 
-type StageProps = { eraIndex: number; device: Device; scope: Ref<HTMLDivElement> }
+export type Highlight = { spot: string }
 
-export function Stage({ eraIndex, device, scope }: StageProps) {
+type StageProps = { eraIndex: number; device: Device; scope: Ref<HTMLDivElement>; highlight: Highlight | null }
+
+const FULL_WIDTH_SHARE = 0.9
+
+export function Stage({ eraIndex, device, scope, highlight }: StageProps) {
   const { texts } = useLanguage()
   const frame = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
@@ -18,6 +22,16 @@ export function Stage({ eraIndex, device, scope }: StageProps) {
     scroller.current!.scrollTop = 0
   }, [eraIndex, device])
 
+  useEffect(() => {
+    const target = highlight && scroller.current!.querySelector<HTMLElement>(`[data-spot="${highlight.spot}"]`)
+    if (!target) return
+    const fullWidth =
+      target.getBoundingClientRect().width > scroller.current!.getBoundingClientRect().width * FULL_WIDTH_SHARE
+    target.setAttribute('data-highlight', fullWidth ? 'inside' : 'around')
+    target.scrollIntoView({ block: 'start' })
+    return () => target.removeAttribute('data-highlight')
+  }, [highlight])
+
   return (
     <div ref={frame} className={styles.frame} data-cased={border > 0 || undefined}>
       <div
@@ -27,7 +41,11 @@ export function Stage({ eraIndex, device, scope }: StageProps) {
         <div ref={scope} className={styles.screen}>
           <div ref={scroller} className={styles.scroller} tabIndex={0} role="region" aria-label={texts.screen}>
             {zoom > 0 && (
-              <div className={styles.page} style={{ width: pageWidth, minHeight: height / zoom, zoom }} data-bakery>
+              <div
+                className={styles.page}
+                style={{ width: pageWidth, minHeight: height / zoom, zoom, '--zoom': zoom }}
+                data-bakery
+              >
                 <Page />
               </div>
             )}

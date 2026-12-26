@@ -121,3 +121,47 @@ describe('time travel', () => {
     vi.useRealTimers()
   })
 })
+
+describe('notes', () => {
+  const notes = () => within(screen.getByRole('region', { name: 'Co się zmieniło?' }))
+
+  it('points at the described part of the page', async () => {
+    renderApp()
+    await userEvent.click(notes().getByRole('button', { name: 'Księga gości' }))
+    expect(notes().getByText(pl.notes['1998'][2]!.text)).toBeInTheDocument()
+    expect(document.querySelector('[data-highlight]')).toHaveTextContent('Zosia')
+  })
+
+  it('finds a part of the page for every note', async () => {
+    renderApp()
+    for (const [index, era] of ERAS.entries()) {
+      fireEvent.change(screen.getByRole('slider'), { target: { value: String(index) } })
+      expect(document.querySelector('[data-highlight]')).not.toBeInTheDocument()
+      for (const { title, spot } of pl.notes[era.id]) {
+        await userEvent.click(notes().getByRole('button', { name: title }))
+        expect(document.querySelector('[data-highlight]')).toHaveAttribute('data-spot', spot)
+      }
+    }
+  })
+
+  it('starts with the phone note in the phone view', async () => {
+    renderApp()
+    await userEvent.click(screen.getByRole('button', { name: 'Telefon' }))
+    expect(notes().getByText(pl.phoneNotes['1998'])).toBeInTheDocument()
+  })
+})
+
+describe('quiz', () => {
+  it('leads through five questions to a result with a contact link', async () => {
+    renderApp()
+    await userEvent.click(screen.getByRole('button', { name: pl.quiz.open }))
+    for (const { question, answers } of pl.quiz.questions) {
+      expect(screen.getByRole('heading', { name: question })).toHaveFocus()
+      await userEvent.click(screen.getByRole('button', { name: answers[0] }))
+    }
+    expect(screen.getByRole('heading', { name: pl.quiz.results['1998'].title })).toHaveFocus()
+    expect(screen.getByRole('link', { name: pl.quiz.contact })).toHaveAttribute('href', pl.quiz.contactUrl)
+    await userEvent.click(screen.getByRole('button', { name: pl.quiz.again }))
+    expect(screen.getByRole('heading', { name: pl.quiz.questions[0]!.question })).toBeInTheDocument()
+  })
+})
