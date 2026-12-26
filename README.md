@@ -9,4 +9,4 @@ npm test
 npm run build
 ```
 
-Every push to `main` publishes the page at https://jynq.github.io/jyn-time-machine/.
+Every push to `main` publishes the page at https://time-machine.jyn.com.pl/.

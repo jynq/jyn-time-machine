@@ -1,0 +1,24 @@
+.gauge {
+  width: 100%;
+
+  path {
+    fill: var(--color-paper);
+    stroke: var(--color-drum);
+    stroke-width: 3;
+  }
+
+  circle {
+    fill: var(--color-drum);
+  }
+
+  .needle {
+    fill: var(--color-knob);
+    stroke: none;
+    transform-origin: 60px 62px;
+    transition: transform 0.7s cubic-bezier(0.5, 0, 0.1, 1.3);
+  }
+
+  @media (max-width: 980px) {
+    display: none;
+  }
+}
