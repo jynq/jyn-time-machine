@@ -1,0 +1,25 @@
+:root {
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-narrow: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-body: #f8c730;
+  --color-ink: #1c1a12;
+  --color-edge: #1c1a12;
+  --color-fill: #1c1a12;
+  --color-on-fill: #ffe388;
+  --color-logo: #a11d0d;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-body: #12363c;
+  --color-ink: #e8f6ee;
+  --color-edge: #6fa3a5;
+  --color-fill: #ffcf4d;
+  --color-on-fill: #12262a;
+  --color-logo: #ff8b5e;
+
+  color-scheme: dark;
+}
