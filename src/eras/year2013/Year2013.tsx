@@ -64,7 +64,7 @@ export function Year2013() {
           </button>
         }
       />
-      <section className={styles.facts}>
+      <section className={styles.facts} data-spot="icons">
         {FACT_ICONS.map((icon, index) => (
           <div key={icon}>
             <span style={{ background: COLORS[index] }}>
@@ -75,7 +75,7 @@ export function Year2013() {
         ))}
         <p>{bakery.about}</p>
       </section>
-      <section className={styles.shelf} data-section="products">
+      <section className={styles.shelf} data-section="products" data-spot="columns">
         <h3>{bakery.productsTitle}</h3>
         <ul>
           {PRODUCTS.map(({ id, price }, index) => {

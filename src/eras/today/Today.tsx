@@ -11,7 +11,7 @@ export function Today() {
   const { bakery, modern } = useLanguage().texts
   const [open] = useState(() => isOpen(new Date()))
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-spot="theme">
       <header>
         <span className={styles.logo} data-morph="logo">
           <Ear />
@@ -28,7 +28,7 @@ export function Today() {
       </header>
       <section className={styles.hero}>
         <div className={styles.lead}>
-          <p className={styles.status} data-open={open || undefined}>
+          <p className={styles.status} data-open={open || undefined} data-spot="status">
             {open ? modern.open : modern.closed}
           </p>
           <h2 data-morph="headline">{bakery.headline}</h2>
@@ -81,7 +81,7 @@ export function Today() {
         </div>
       </section>
       <div className={styles.actions}>
-        <button type="button" onClick={scrollToSection('contact')}>
+        <button type="button" data-spot="call" onClick={scrollToSection('contact')}>
           {modern.call} <b>{CONTACT.phone}</b>
         </button>
       </div>
