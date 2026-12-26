@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wehikuł czasu, prototyp stylu</title>
+    <meta
+      name="claude:search"
+      content="Prototyp stylu aplikacji pokazującej stronę tej samej piekarni w 1998, 2008, 2013 i dziś. Trzy układy do wyboru, suwak lat, widok telefonu, opisy zmian i quiz. Jasny i ciemny motyw, po polsku i angielsku."
+    />
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var saved = root.dataset.theme || null
+        try {
+          saved = localStorage.getItem('jyn-theme') || saved
+        } catch (error) {}
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        root.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

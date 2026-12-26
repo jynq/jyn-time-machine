@@ -1,0 +1,186 @@
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-weight: 300 700;
+  src: url('./fonts/space-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA;
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-weight: 300 700;
+  src: url('./fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-2193;
+}
+
+@mixin face($family, $file, $weight) {
+  @font-face {
+    font-family: $family;
+    font-weight: $weight;
+    src: url('./fonts/#{$file}-latin-ext-#{$weight}-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+1E00-1EFF;
+  }
+  @font-face {
+    font-family: $family;
+    font-weight: $weight;
+    src: url('./fonts/#{$file}-latin-#{$weight}-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+  }
+}
+
+@include face('Comic Relief', 'comic-relief', 700);
+@include face('Lato', 'lato', 400);
+@include face('Lato', 'lato', 700);
+@include face('Gabarito', 'gabarito', 500);
+@include face('Gabarito', 'gabarito', 800);
+@include face('Sofia Sans Extra Condensed', 'sofia-sans-extra-condensed', 800);
+
+:root {
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-narrow: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+  --color-control: #7b8494;
+  --color-accent: #4f46e5;
+  --color-accent-strong: #4338ca;
+  --color-accent-soft: rgb(99 102 241 / 0.1);
+  --color-on-accent: #ffffff;
+  --color-desk: #e4e7ee;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --spot: #d6185f;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #0b0f19;
+  --color-surface: #141b2d;
+  --color-text: #f3f4f6;
+  --color-text-muted: #a1a8b8;
+  --color-border: #263049;
+  --color-control: #7d88a3;
+  --color-accent: #818cf8;
+  --color-accent-strong: #a5b4fc;
+  --color-accent-soft: rgb(129 140 248 / 0.14);
+  --color-on-accent: #0b0f19;
+  --color-desk: #05080f;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 16px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.prototype {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+
+.switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #000;
+  color: #fff;
+  font: 600 15px var(--font-body);
+
+  span {
+    min-width: 190px;
+    text-align: center;
+  }
+
+  button {
+    width: 52px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font-size: 20px;
+
+    &:hover {
+      background: #333;
+    }
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

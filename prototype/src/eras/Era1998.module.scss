@@ -1,0 +1,215 @@
+.page {
+  padding: 18px 0 calc(40px + var(--dock, 0px));
+  background-color: #ffe9b0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffd977' d='M0 0h36v36H0zM36 36h36v36H36z'/%3E%3Cpath fill='%23e8a93a' d='M16 6h4v24h-4zM10 10h4v4h-4zM22 10h4v4h-4zM10 18h4v4h-4zM22 18h4v4h-4zM52 42h4v24h-4zM46 46h4v4h-4zM58 46h4v4h-4zM46 54h4v4h-4zM58 54h4v4h-4z'/%3E%3C/svg%3E");
+  color: #000;
+  font:
+    17px/1.35 'Times New Roman',
+    Times,
+    'Liberation Serif',
+    serif;
+  color-scheme: light;
+
+  p,
+  ul {
+    margin: 10px 0;
+  }
+
+  ul {
+    padding-left: 28px;
+    list-style: square;
+  }
+
+  hr {
+    width: 100%;
+    height: 4px;
+    margin: 10px 0;
+    border: 2px inset #ddd;
+  }
+
+  h2,
+  h3 {
+    color: #a00000;
+    font-family: 'Comic Sans MS', 'Comic Relief', cursive;
+    letter-spacing: 0;
+    text-align: center;
+  }
+
+  h2 {
+    width: fit-content;
+    margin: 4px auto 10px;
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    margin: 22px 0 8px;
+    font-size: 21px;
+  }
+}
+
+.layout {
+  width: 780px;
+  margin: 0 auto;
+  border: 5px outset #e0d8c8;
+  border-spacing: 4px;
+  background: #c8bfae;
+
+  td {
+    vertical-align: top;
+  }
+}
+
+.welcome {
+  padding: 10px;
+  background: #000080;
+  color: #ffff00;
+  font:
+    700 22px 'Comic Sans MS',
+    'Comic Relief',
+    cursive;
+  text-align: center;
+}
+
+.side {
+  width: 188px;
+  padding: 12px;
+  background: #ffffcc;
+  border: 2px inset #ddd;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  color: #a00000;
+  font:
+    700 23px/1.1 'Comic Sans MS',
+    'Comic Relief',
+    cursive;
+}
+
+.link {
+  display: block;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #0000ee;
+  font: inherit;
+  text-decoration: underline;
+
+  &:active {
+    color: #f00;
+  }
+}
+
+.counter span {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+
+  b {
+    padding: 2px 5px;
+    border: 2px outset #777;
+    background: #000;
+    color: #0f0;
+    font:
+      700 21px 'Courier New',
+      'Liberation Mono',
+      monospace;
+  }
+}
+
+.building {
+  font-weight: 700;
+
+  span {
+    display: block;
+    height: 14px;
+    margin: 5px 0;
+    background: repeating-linear-gradient(-45deg, #000 0 10px, #fc0 10px 20px);
+  }
+}
+
+.main {
+  padding: 14px 20px;
+  background: #fff;
+  border: 2px inset #ddd;
+}
+
+.loaf {
+  width: 312px;
+  margin: 0 auto;
+  animation: hop 1.6s steps(2, jump-none) infinite alternate;
+
+  canvas {
+    display: block;
+    width: 312px;
+  }
+}
+
+@keyframes hop {
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+.products {
+  width: 100%;
+  border: 3px outset #ddd;
+  background: #ffffcc;
+
+  td {
+    position: relative;
+    width: 33%;
+    padding: 8px;
+    border: 2px inset #ddd;
+    text-align: center;
+  }
+
+  canvas {
+    width: 96px;
+  }
+
+  u,
+  strong {
+    display: block;
+  }
+
+  strong {
+    color: #a00000;
+    font-size: 22px;
+  }
+
+  em {
+    position: absolute;
+    top: 6px;
+    right: 4px;
+    padding: 1px 5px;
+    background: #f00;
+    color: #ff0;
+    font:
+      700 13px 'Comic Sans MS',
+      'Comic Relief',
+      cursive;
+    transform: rotate(9deg);
+  }
+}
+
+.hours {
+  margin: 0 auto;
+  border: 3px outset #ddd;
+
+  td {
+    padding: 4px 14px;
+    border: 2px inset #ddd;
+  }
+}
+
+.foot {
+  padding: 7px;
+  background: #000080;
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+}
