@@ -13,7 +13,7 @@ export function Today() {
   return (
     <div className={styles.page}>
       <header>
-        <span className={styles.logo}>
+        <span className={styles.logo} data-morph="logo">
           <Ear />
           {bakery.name}
         </span>
@@ -31,11 +31,13 @@ export function Today() {
           <p className={styles.status} data-open={open || undefined}>
             {open ? modern.open : modern.closed}
           </p>
-          <h2>{bakery.headline}</h2>
+          <h2 data-morph="headline">{bakery.headline}</h2>
           <p>{bakery.about}</p>
         </div>
         <div className={styles.field}>
-          <Loaf />
+          <div data-morph="loaf">
+            <Loaf />
+          </div>
         </div>
       </section>
       <section className={styles.products} data-section="products">
@@ -43,7 +45,7 @@ export function Today() {
         <ul className={styles.shelf}>
           {PRODUCTS.map(({ id, price }) => (
             <li key={id}>
-              <div>
+              <div data-morph={`product-${id}`}>
                 <Product id={id} />
               </div>
               <span>{bakery.products[id]}</span>
@@ -60,7 +62,7 @@ export function Today() {
       <section className={styles.visit}>
         <div data-section="hours">
           <h3>{bakery.hoursTitle}</h3>
-          <dl>
+          <dl data-morph="hours">
             {HOURS.map((day) => (
               <div key={day.id}>
                 <dt>{bakery.days[day.id]}</dt>

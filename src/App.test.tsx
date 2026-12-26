@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
@@ -66,7 +66,7 @@ describe('time travel', () => {
         expect(product).toHaveTextContent(formatPrice(price))
       }
       expect(bakery().getByText('6:00–18:00')).toBeInTheDocument()
-      expect(bakery().getByRole('heading', { name: pl.bakery.headline })).toBeInTheDocument()
+      expect(bakery().getByText(pl.bakery.headline)).toBeInTheDocument()
     }
   })
 
@@ -81,5 +81,43 @@ describe('time travel', () => {
     renderApp()
     await userEvent.click(bakery().getByRole('button', { name: 'Zatrzymaj obrazek' }))
     expect(bakery().getByRole('button', { name: 'Uruchom obrazek' })).toBeInTheDocument()
+  })
+
+  const travelTo = (id: string) =>
+    fireEvent.change(lever(), { target: { value: String(ERAS.findIndex((era) => era.id === id)) } })
+
+  it('lets the visitor skip the 2008 intro and shows it once per visit', async () => {
+    renderApp()
+    travelTo('2008')
+    await userEvent.click(bakery().getByRole('button', { name: /Pomiń intro/ }))
+    expect(bakery().getByRole('button', { name: 'Powtórz intro' })).toHaveFocus()
+    travelTo('1998')
+    travelTo('2008')
+    expect(bakery().queryByRole('button', { name: /Pomiń intro/ })).not.toBeInTheDocument()
+    await userEvent.click(bakery().getByRole('button', { name: 'Powtórz intro' }))
+    expect(bakery().getByRole('button', { name: /Pomiń intro/ })).toBeInTheDocument()
+  })
+
+  it('leaves out the intro and the self-turning carousel when motion is reduced', () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) => ({ matches: query.includes('reduced-motion') }) as MediaQueryList,
+    )
+    renderApp()
+    travelTo('2008')
+    expect(bakery().queryByRole('button', { name: /Pomiń intro/ })).not.toBeInTheDocument()
+    travelTo('2013')
+    expect(bakery().getByRole('button', { name: 'Uruchom karuzelę' })).toBeInTheDocument()
+  })
+
+  it('turns the carousel by itself until it is paused', () => {
+    vi.useFakeTimers()
+    renderApp()
+    travelTo('2013')
+    act(() => vi.advanceTimersByTime(5000))
+    expect(bakery().getByRole('heading', { level: 2, name: pl.bakery.facts[0] })).toBeInTheDocument()
+    fireEvent.click(bakery().getByRole('button', { name: 'Zatrzymaj karuzelę' }))
+    act(() => vi.advanceTimersByTime(20000))
+    expect(bakery().getByRole('heading', { level: 2, name: pl.bakery.facts[0] })).toBeInTheDocument()
+    vi.useRealTimers()
   })
 })

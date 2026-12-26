@@ -18,5 +18,6 @@ Object.defineProperties(HTMLElement.prototype, {
 afterEach(() => {
   cleanup()
   localStorage.clear()
+  sessionStorage.clear()
   delete document.documentElement.dataset.theme
 })
