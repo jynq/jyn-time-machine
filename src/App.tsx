@@ -9,9 +9,11 @@ import { DeviceSwitch } from './machine/DeviceSwitch'
 import { Gauge } from './machine/Gauge'
 import { Lever } from './machine/Lever'
 import { YearDrums } from './machine/YearDrums'
+import { Notes } from './notes/Notes'
+import { Quiz } from './quiz/Quiz'
 import type { Device } from './stage/layout'
 import { morph } from './stage/motion'
-import { Stage } from './stage/Stage'
+import { Stage, type Highlight } from './stage/Stage'
 
 export function App() {
   const { texts } = useLanguage()
@@ -22,8 +24,16 @@ export function App() {
     window.matchMedia('(max-width: 600px)').matches ? 'phone' : 'computer',
   )
 
+  const [highlight, setHighlight] = useState<Highlight | null>(null)
+
+  const changeDevice = (next: Device) => {
+    setHighlight(null)
+    setDevice(next)
+  }
+
   const travel = (next: number) => {
     if (next === eraIndex) return
+    setHighlight(null)
     setEraIndex(next)
     morph(scope.current, () => setShownEraIndex(next))
   }
@@ -45,12 +55,16 @@ export function App() {
           <Lever eraIndex={eraIndex} onChange={travel} />
           <div className={styles.side}>
             <Gauge position={eraIndex} stops={ERAS.length} />
-            <DeviceSwitch device={device} onChange={setDevice} />
+            <DeviceSwitch device={device} onChange={changeDevice} />
           </div>
         </div>
       </div>
-      <main className={styles.main} data-device={device}>
-        <Stage eraIndex={shownEraIndex} device={device} scope={scope} />
+      <Quiz />
+      <main className={styles.main}>
+        <div className={styles.monitor} data-device={device}>
+          <Stage eraIndex={shownEraIndex} device={device} scope={scope} highlight={highlight} />
+        </div>
+        <Notes eraId={ERAS[eraIndex]!.id} device={device} highlight={highlight} onHighlight={setHighlight} />
       </main>
     </div>
   )

@@ -23,7 +23,7 @@ export function Year1998() {
   ]
   return (
     <div className={styles.page}>
-      <table className={styles.layout} role="presentation">
+      <table className={styles.layout} role="presentation" data-spot="layout">
         <tbody>
           <tr>
             <td colSpan={2} className={styles.welcome}>
@@ -42,7 +42,7 @@ export function Year1998() {
                 </button>
               ))}
               <hr />
-              <p className={styles.counter}>
+              <p className={styles.counter} data-spot="counter">
                 {year1998.visitor}
                 <span role="img" aria-label={VISITOR_NUMBER}>
                   {[...VISITOR_NUMBER].map((digit, index) => (
@@ -114,7 +114,7 @@ export function Year1998() {
                 <u>{CONTACT.email}</u>
               </p>
               <h3 data-section="guestbook">~ {year1998.guestbook} ~</h3>
-              <dl className={styles.guests}>
+              <dl className={styles.guests} data-spot="guestbook">
                 {year1998.guests.map(([name, message]) => (
                   <div key={name}>
                     <dt>{name}</dt>

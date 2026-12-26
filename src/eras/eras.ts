@@ -5,8 +5,10 @@ import { Year1998 } from './year1998/Year1998'
 import { Year2008 } from './year2008/Year2008'
 import { Year2013 } from './year2013/Year2013'
 
+export type EraId = '1998' | '2008' | '2013' | 'today'
+
 type Era = {
-  id: string
+  id: EraId
   year: number
   label: (texts: Texts) => string
   Page: ComponentType
