@@ -1,8 +1,16 @@
 .machine {
   display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: 100dvh;
-  padding: 16px 24px;
+  grid-template-columns: 360px minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 560px;
+}
+
+.console {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+  padding: 16px 12px 24px 24px;
 }
 
 .header {
@@ -15,15 +23,99 @@
   }
 }
 
-.main {
-  align-self: center;
+.name p {
+  margin-top: 6px;
+}
 
-  h1 {
-    font-size: clamp(3.5rem, 13vw, 9rem);
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  min-height: 0;
+}
+
+.side {
+  display: grid;
+  align-content: center;
+  gap: 22px;
+  max-height: 380px;
+}
+
+.main {
+  min-width: 0;
+  min-height: 0;
+  margin: 24px 30px 30px 18px;
+  padding: 16px;
+  border-radius: 34px;
+  background: var(--color-bezel);
+  box-shadow:
+    inset 0 0 0 2px #4b4d55,
+    0 0 0 6px var(--color-shade),
+    0 4px 0 8px rgb(0 0 0 / 0.16);
+
+  > div {
+    border-radius: 20px;
   }
 
-  p {
-    margin-top: 1rem;
-    font-size: 1.25rem;
+  &[data-device='phone'] {
+    background: var(--color-shade);
+    box-shadow: 0 0 0 6px var(--color-shade);
+  }
+}
+
+@media (max-width: 980px) {
+  .machine {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .main {
+    margin: 12px 12px 4px;
+    padding: 7px;
+    border-radius: 22px;
+
+    > div {
+      border-radius: 15px;
+    }
+  }
+
+  .console {
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: none;
+    gap: 6px 12px;
+    padding: 10px 12px 12px;
+  }
+
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .controls {
+    display: contents;
+
+    > :first-child {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+
+  .side {
+    align-content: stretch;
+  }
+
+  .header {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .main[data-device='phone'] {
+    padding: 0;
   }
 }
