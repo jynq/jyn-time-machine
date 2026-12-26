@@ -39,7 +39,7 @@ export function App() {
   }
 
   return (
-    <div className={styles.machine}>
+    <main className={styles.machine}>
       <div className={styles.console}>
         <header className={styles.header}>
           <Logo />
@@ -60,12 +60,12 @@ export function App() {
         </div>
       </div>
       <Quiz />
-      <main className={styles.main}>
+      <div className={styles.view}>
         <div className={styles.monitor} data-device={device}>
           <Stage eraIndex={shownEraIndex} device={device} scope={scope} highlight={highlight} />
         </div>
         <Notes eraId={ERAS[eraIndex]!.id} device={device} highlight={highlight} onHighlight={setHighlight} />
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }
