@@ -47,6 +47,21 @@ export const en: Texts = {
     pause: 'Pause the picture',
     play: 'Play the picture',
   },
+  year2008: {
+    loading: 'Baking the page',
+    skip: 'Skip intro',
+    replay: 'Replay intro',
+    see: 'See our bread',
+  },
+  year2013: {
+    menu: 'Menu',
+    carousel: 'Carousel',
+    previous: 'Previous slide',
+    next: 'Next slide',
+    pause: 'Pause the carousel',
+    play: 'Play the carousel',
+    see: 'See our bread',
+  },
   modern: {
     open: 'Open now',
     closed: 'Closed now',

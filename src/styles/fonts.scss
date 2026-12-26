@@ -22,3 +22,7 @@ $latin-ext: U+0100-02BA, U+1E00-1EFF;
 @include face('Gabarito', 800, 'gabarito-latin-ext-800-normal', $latin-ext);
 @include face('Comic Relief', 700, 'comic-relief-latin-700-normal', $latin);
 @include face('Comic Relief', 700, 'comic-relief-latin-ext-700-normal', $latin-ext);
+@include face('Lato', 400, 'lato-latin-400-normal', $latin);
+@include face('Lato', 400, 'lato-latin-ext-400-normal', $latin-ext);
+@include face('Lato', 700, 'lato-latin-700-normal', $latin);
+@include face('Lato', 700, 'lato-latin-ext-700-normal', $latin-ext);
