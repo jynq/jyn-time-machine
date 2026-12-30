@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { version } from '../package.json'
 import styles from './App.module.scss'
 import { LanguageSwitch } from './controls/LanguageSwitch'
 import { Logo } from './controls/Logo'
@@ -14,6 +15,8 @@ import { Quiz } from './quiz/Quiz'
 import type { Device } from './stage/layout'
 import { morph } from './stage/motion'
 import { Stage, type Highlight } from './stage/Stage'
+
+const YEAR = new Date().getFullYear()
 
 export function App() {
   const { texts } = useLanguage()
@@ -58,6 +61,9 @@ export function App() {
             <DeviceSwitch device={device} onChange={changeDevice} />
           </div>
         </div>
+        <p className={styles.rights}>
+          © {YEAR} Łukasz Filip Jyn. {texts.rights} v{version}
+        </p>
       </div>
       <Quiz />
       <div className={styles.view}>
