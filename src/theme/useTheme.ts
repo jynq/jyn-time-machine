@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { revealTheme } from './revealTheme'
 
 export type Theme = 'light' | 'dark'
 
@@ -12,13 +13,15 @@ const subscribe = (listener: () => void) => {
 
 const currentTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 
-function toggleTheme() {
+function toggleTheme(origin: Element) {
   const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark'
-  document.documentElement.dataset.theme = next
   try {
     localStorage.setItem(STORAGE_KEY, next)
   } catch {}
-  listeners.forEach((listener) => listener())
+  revealTheme(origin, () => {
+    document.documentElement.dataset.theme = next
+    listeners.forEach((listener) => listener())
+  })
 }
 
 export function useTheme() {

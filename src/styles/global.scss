@@ -57,3 +57,9 @@ button {
     transition: none !important;
   }
 }
+
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
