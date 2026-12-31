@@ -19,7 +19,7 @@
   --color-on-knob: #fff;
   --color-bezel: #1b1c20;
 
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 :root[data-theme='dark'] {
@@ -37,5 +37,5 @@
   --color-paper: #e9dfc3;
   --color-on-knob: #1c0a05;
 
-  color-scheme: dark;
+  color-scheme: only dark;
 }
